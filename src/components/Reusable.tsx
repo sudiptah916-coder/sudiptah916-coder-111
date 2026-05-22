@@ -15,7 +15,7 @@ export const ContactButton: React.FC<ContactButtonProps> = ({
 }) => {
   return (
     <button
-      id="jack-contact-button"
+      id="shine-contact-button"
       onClick={onClick}
       className={`relative rounded-full font-medium uppercase tracking-widest transition-transform duration-200 active:scale-95 cursor-pointer text-white select-none
         px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base ${className}`}
@@ -45,7 +45,7 @@ export const LiveProjectButton: React.FC<LiveProjectButtonProps> = ({
 }) => {
   return (
     <button
-      id="jack-live-project-button"
+      id="shine-live-project-button"
       onClick={onClick}
       className={`rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest transition-all duration-300 hover:bg-[#D7E2EA]/10 cursor-pointer px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base ${className}`}
     >

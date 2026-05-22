@@ -2,15 +2,23 @@ import React, { useState } from 'react';
 import { useBuilder } from '../context/BuilderContext';
 import { ContactButton, AnimatedText, FadeIn } from './Reusable';
 import { Sparkles, Edit2, Check } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export const AboutSection: React.FC = () => {
   const { portfolio, builderState, updateAboutText } = useBuilder();
   const [isEditing, setIsEditing] = useState(false);
   const [bioInput, setBioInput] = useState(portfolio.about.bioText);
+  const [copied, setCopied] = useState(false);
 
   const saveEdits = () => {
     updateAboutText(bioInput);
     setIsEditing(false);
+  };
+
+  const handleContactClick = () => {
+    navigator.clipboard.writeText("shine@motionsites-designer.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   const handleScrollToContact = () => {
@@ -153,15 +161,22 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* BOTTOM CONTACT BUTTON */}
-        <div>
+        <div className="flex flex-col items-center gap-3">
           <FadeIn delay={0.4} y={30}>
             <ContactButton 
-              onClick={() => {
-                alert("Jack's mailbox: jack@motionsites-portfolio.api (Form simulated for mockup!)");
-              }}
-              label="Contact Me"
+              onClick={handleContactClick}
+              label={copied ? "Email Copied!" : "Contact Me"}
             />
           </FadeIn>
+          {copied && (
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-[#BE4C00] font-mono text-sm tracking-wide bg-gradient-to-r from-yellow-50 to-amber-100 dark:from-yellow-950/30 dark:to-orange-950/20 px-4 py-1.5 rounded-full border border-orange-500/20"
+            >
+              ✉️ shine@motionsites-designer.com copied to clipboard!
+            </motion.p>
+          )}
         </div>
       </div>
     </section>

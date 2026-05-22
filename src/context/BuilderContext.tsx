@@ -23,12 +23,12 @@ const BuilderContext = createContext<BuilderContextType | undefined>(undefined);
 
 export const BuilderProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [portfolio, setPortfolio] = useState<PortfolioData>(() => {
-    const saved = localStorage.getItem('jack_3d_portfolio_data');
+    const saved = localStorage.getItem('shine_3d_portfolio_data');
     return saved ? JSON.parse(saved) : initialPortfolioData;
   });
 
   const [builderState, setBuilderState] = useState<BuilderState>(() => {
-    const saved = localStorage.getItem('jack_3d_builder_state');
+    const saved = localStorage.getItem('shine_3d_builder_state');
     if (saved) {
       return JSON.parse(saved);
     }
@@ -39,7 +39,7 @@ export const BuilderProvider: React.FC<{ children: React.ReactNode }> = ({ child
         bg: '#0C0C0C',
         headingGradient: 'linear-gradient(180deg, #646973 0%, #BBCCD7 100%)',
         magnetStrength: 3,
-        headingText: "Hi, i'm jack"
+        headingText: "Shine — Website Designer"
       },
       widgets: initialWidgets
     };
@@ -47,11 +47,11 @@ export const BuilderProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Keep state persistent
   useEffect(() => {
-    localStorage.setItem('jack_3d_portfolio_data', JSON.stringify(portfolio));
+    localStorage.setItem('shine_3d_portfolio_data', JSON.stringify(portfolio));
   }, [portfolio]);
 
   useEffect(() => {
-    localStorage.setItem('jack_3d_builder_state', JSON.stringify(builderState));
+    localStorage.setItem('shine_3d_builder_state', JSON.stringify(builderState));
   }, [builderState]);
 
   const updateHeroText = (title: string, subText: string) => {
@@ -141,7 +141,7 @@ export const BuilderProvider: React.FC<{ children: React.ReactNode }> = ({ child
         bg: '#0C0C0C',
         headingGradient: 'linear-gradient(180deg, #646973 0%, #BBCCD7 100%)',
         magnetStrength: 3,
-        headingText: "Hi, i'm jack"
+        headingText: "Shine — Website Designer"
       },
       widgets: initialWidgets
     });

@@ -45,36 +45,36 @@ export const HeroSection: React.FC = () => {
           id="hero-navbar"
           className="flex justify-between items-center w-full px-6 md:px-10 pt-6 md:pt-8 text-[#D7E2EA] font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem]"
         >
-          <div className="hover:opacity-70 transition-opacity duration-200 cursor-pointer text-white font-semibold">
-            JACK
+          <div className="hover:opacity-70 transition-opacity duration-200 cursor-pointer text-white font-semibold tracking-widest text-lg sm:text-xl md:text-2xl">
+            SHINE
           </div>
 
           <div className="flex gap-4 sm:gap-8 md:gap-12">
             <button 
               id="nav-link-about"
               onClick={() => handleScrollTo('about')}
-              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer text-xs sm:text-sm md:text-[1rem]"
             >
               About
             </button>
             <button 
               id="nav-link-price"
               onClick={() => handleScrollTo('services')}
-              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer text-xs sm:text-sm md:text-[1rem]"
             >
-              Price
+              Services
             </button>
             <button 
               id="nav-link-projects"
               onClick={() => handleScrollTo('projects')}
-              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer text-xs sm:text-sm md:text-[1rem]"
             >
               Projects
             </button>
             <button 
               id="nav-link-contact"
               onClick={() => handleScrollTo('about')}
-              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+              className="hover:opacity-70 transition-opacity duration-200 cursor-pointer text-xs sm:text-sm md:text-[1rem]"
             >
               Contact
             </button>
@@ -91,19 +91,30 @@ export const HeroSection: React.FC = () => {
             className="flex items-center justify-center"
           >
             <div className="relative group cursor-grab active:cursor-grabbing">
-              <img
-                src={portfolio.hero.avatarUrl}
-                alt="Jack portrait"
-                className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] filter grayscale-[10%]"
-                referrerPolicy="no-referrer"
-                loading="eager"
-              />
+              {portfolio.hero.avatarUrl.endsWith('.mp4') || portfolio.hero.avatarUrl.includes('.mp4') ? (
+                <video
+                  src={portfolio.hero.avatarUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] h-auto object-contain rounded-3xl drop-shadow-[0_20px_50px_rgba(0,0,0,0.85)] max-h-[70vh]"
+                />
+              ) : (
+                <img
+                  src={portfolio.hero.avatarUrl}
+                  alt="Shine portrait"
+                  className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] h-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] filter grayscale-[10%]"
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                />
+              )}
               
               {/* Overlay edit badge in edit mode */}
               {builderState.isEditing && (
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl">
                   <div className="bg-purple-600 text-xs text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1">
-                    <Sparkles size={12} /> Magnetic 3D Avatar
+                    <Sparkles size={12} /> Magnetic 3D Widget
                   </div>
                 </div>
               )}

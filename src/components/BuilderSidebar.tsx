@@ -100,7 +100,7 @@ export const BuilderSidebar: React.FC = () => {
       content = '🏆 MOTIONSITES FIRST PRIZE';
     } else if (type === 'social') {
       label = 'Instagram Badge';
-      content = '📸 @jack3d_portfolio';
+      content = '📸 @shine_designer';
     } else if (type === 'text') {
       label = 'Location Capsule';
       content = '📍 Tokyo / San Francisco';
@@ -170,7 +170,7 @@ export const BuilderSidebar: React.FC = () => {
                   Motionsites Studio
                 </h3>
                 <span className="text-[10px] text-purple-400 font-mono font-bold uppercase tracking-widest leading-none">
-                  Jack's 3D Builder v1.0
+                  Shine's Portfolio Studio v1.0
                 </span>
               </div>
               
@@ -240,7 +240,7 @@ export const BuilderSidebar: React.FC = () => {
                     </h5>
                   </div>
                   <p className="text-gray-500 text-[11px]">
-                    Arrange the live loading order of Jack's portfolio sections dynamically. Use the control arrow keys to stack them.
+                    Arrange the live loading order of Shine's portfolio sections dynamically. Use the control arrow keys to stack them.
                   </p>
 
                   <div className="space-y-2 mt-2">

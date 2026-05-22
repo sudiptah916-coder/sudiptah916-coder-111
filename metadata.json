@@ -1,6 +1,6 @@
 {
-  "name": "Jack -- 3D Creator",
-  "description": "3D Creator Portfolio for Jack with an interactive motionsites.ai drag-and-drop website building feature.",
+  "name": "Shine -- Website Designer",
+  "description": "Professional Website Designer Portfolio showcasing stunning interactive elements, 3D layouts, and a real-time motion site customizer.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
